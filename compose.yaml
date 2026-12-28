@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    container_name: postgres-dev
+    environment:
+      POSTGRES_DB: fintech
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppassword
+    ports:
+      - "5432:5432"
+    
+    volumes:
+     - /var/lib/postgresql
+     
+    healthcheck:
+     test: ["CMD-SHELL", "pg_isready -U appuser -d fintech"]
+     interval: 5s
+     timeout: 5s
+     retries: 5
+     
+    restart: unless-stopped
+    
+volumes:
+ postgres-data:
+    
