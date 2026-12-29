@@ -1,4 +1,4 @@
-package com.tim.fintech.transaction.platform;
+package com.tim.fintech;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
