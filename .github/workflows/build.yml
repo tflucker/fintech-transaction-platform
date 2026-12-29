@@ -2,10 +2,10 @@ name: Build and Test
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "develop" ]
   
   pull_requests:
-    branches: [ "main" ]
+    branches: [ "main", "develop" ]
     
   jobs:
     build:
