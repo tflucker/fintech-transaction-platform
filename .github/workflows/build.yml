@@ -21,7 +21,7 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U fintech-app -d fintech"
+          --health-cmd "pg_isready -U appuser -d fintech"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -40,7 +40,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-     - name: Make Maven Wrapper executable
-       uses: chmod +x mvnw
-     - name: Build and Test
-       run: ./mvnw --batch-mode clean verify
+      - name: Make Maven Wrapper executable
+        run: chmod +x mvnw
+      - name: Build and Test
+        run: ./mvnw --batch-mode clean verify
